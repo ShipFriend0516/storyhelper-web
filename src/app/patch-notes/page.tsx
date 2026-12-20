@@ -18,9 +18,11 @@ export const metadata: Metadata = {
 
 export default function PatchNotesPage() {
   return (
-    <main className="min-h-screen">
-      <PatchNotesSection />
+    <>
+      <main className="flex-1">
+        <PatchNotesSection />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

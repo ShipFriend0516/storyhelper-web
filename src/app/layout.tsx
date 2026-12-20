@@ -78,7 +78,7 @@ export default function RootLayout({
       <head>
         <StructuredData />
       </head>
-      <body className="antialiased" ez-attribute="body">
+      <body className="flex min-h-dvh flex-col antialiased" ez-attribute="body">
         <Navigation />
         {children}
       </body>

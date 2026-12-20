@@ -1,5 +1,7 @@
 'use client';
 
+import { storeUrl } from '@/constants/store';
+import Link from 'next/link';
 import { useExtensionVersion } from '@/hooks/useExtensionVersion';
 
 export default function Footer() {
@@ -7,7 +9,7 @@ export default function Footer() {
   const { version, loading } = useExtensionVersion();
 
   return (
-    <footer className="bg-gray-900 py-12">
+    <footer className="bg-forest-900 py-12">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-3">
           {/* Brand */}
@@ -34,7 +36,7 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="https://chromewebstore.google.com/detail/storyhelper-최고의-티스토리-생산성/inmbdknioncgblpeiiohmdihhidnjpfp"
+                  href={storeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm text-gray-300 transition-colors hover:text-white"
@@ -43,12 +45,12 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a
-                  href="#features"
+                <Link
+                  href="/#features"
                   className="text-sm text-gray-300 transition-colors hover:text-white"
                 >
                   기능 소개
-                </a>
+                </Link>
               </li>
               <li>
                 <a

@@ -1,6 +1,6 @@
 "use client";
 
-import { Calendar, ExternalLink, Sparkles } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { getLatestPatchNote } from "@/constants/patchNotes";
 
@@ -18,7 +18,6 @@ export default function LatestUpdateSection() {
           {/* Header */}
           <div className="mb-12 text-center">
             <div className="mb-4 flex items-center justify-center gap-2">
-              <Sparkles className="h-6 w-6 text-sage-600" />
               <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
                 최신 업데이트
               </h2>
@@ -33,7 +32,7 @@ export default function LatestUpdateSection() {
             href={latestPatchNote.blogUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group block overflow-hidden rounded-2xl border-2 border-sage-200 bg-gradient-to-br from-sage-50 to-mint-50 transition-all hover:border-sage-300 hover:shadow-xl"
+            className="group block overflow-hidden rounded-2xl border-2 border-sage-200 bg-gradient-to-br from-sage-50 to-mint-50 transition-all hover:border-sage-300 hover:shadow-md"
           >
             <div className="p-8">
               <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -42,7 +41,6 @@ export default function LatestUpdateSection() {
                     v{latestPatchNote.version}
                   </span>
                   <div className="flex items-center gap-2 text-sm text-gray-600">
-                    <Calendar className="h-4 w-4" />
                     <span>{latestPatchNote.date}</span>
                   </div>
                 </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Calendar, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { patchNotes } from "@/constants/patchNotes";
 
 export default function PatchNotesSection() {
@@ -23,7 +23,7 @@ export default function PatchNotesSection() {
               href={note.blogUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="block overflow-hidden rounded-lg border-2 border-gray-200 bg-white transition-all hover:border-sage-300 hover:shadow-lg"
+              className="block overflow-hidden rounded-lg border-2 border-gray-200 bg-white transition-all hover:border-sage-300 hover:shadow-sm"
             >
               <div className="p-6">
                 <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -32,7 +32,6 @@ export default function PatchNotesSection() {
                       v{note.version}
                     </span>
                     <div className="flex items-center gap-2 text-sm text-gray-500">
-                      <Calendar className="h-4 w-4" />
                       <span>{note.date}</span>
                     </div>
                   </div>

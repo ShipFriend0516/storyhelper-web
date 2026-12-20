@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, Mail } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 const faqs = [
   {
@@ -37,7 +37,7 @@ export default function FAQSection() {
   );
 
   return (
-    <section className="bg-white py-20 md:py-24">
+    <section id="faq" className="bg-white py-20 md:py-24">
       <div className="mx-auto max-w-3xl px-6 lg:px-8">
         <div className="mb-16 text-center">
           <h2 className="mb-4 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
@@ -96,7 +96,6 @@ export default function FAQSection() {
               href="mailto:sjw4371@naver.com"
               className="inline-flex items-center gap-2 text-sage-700 hover:text-sage-800"
             >
-              <Mail className="h-5 w-5" />
               sjw4371@naver.com
             </a>
           </div>

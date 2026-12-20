@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import { version173 as note } from "@/constants/patchNotes";
@@ -49,6 +50,14 @@ export default function Version173Insight() {
               Chrome 웹 스토어에서 설치한 버전에서 브라우저의 접근 제한으로
               미리보기가 열리지 않던 문제도 해결했습니다.
             </p>
+            <figure>
+              <Image src="/insights/1-7-3/editor.png" width={920} height={280}
+                className="rounded-xl border border-sage-200"
+                alt="글자 수가 0이고 SEO 알림이 보이지 않는 티스토리 새 글 편집기" />
+              <figcaption className="mt-2 text-sm text-sage-600">
+                새 글을 열면 글자 수는 0으로 표시되고 SEO 알림은 숨겨집니다.
+              </figcaption>
+            </figure>
             <h2>1.7.2 · 편집기와 미리보기의 충돌을 줄였습니다</h2>
             <p>
               티스토리 화면에 미리보기 패널을 추가할 때 확장 프로그램의 코드가
@@ -62,6 +71,22 @@ export default function Version173Insight() {
               StoryHelper 팝업에서 사이드뷰를 켜고 글쓰기 페이지를 새로고침하세요.
               사이드뷰를 꺼 둔 상태에서도 첫 방문 안내를 볼 수 있습니다.
             </p>
+            <div className="grid items-start gap-6 sm:grid-cols-2">
+              <figure>
+                <Image src="/insights/1-7-3/settings.png" width={720} height={680}
+                  className="rounded-xl" alt="StoryHelper 기능 목록에서 미리보기 사이드뷰만 꺼진 모습" />
+                <figcaption className="mt-2 text-sm text-sage-600">
+                  처음 설치했을 때의 설정입니다. 마지막 스위치로 사이드뷰를 켤 수 있어요.
+                </figcaption>
+              </figure>
+              <figure>
+                <Image src="/insights/1-7-3/shortcut.png" width={720} height={978}
+                  className="rounded-xl" alt="에디터 변환 단축키에 Shift + Ctrl + 7을 입력한 모습" />
+                <figcaption className="mt-2 text-sm text-sage-600">
+                  에디터 변환 단축키에 숫자 키를 조합한 예시입니다. 저장 후 글쓰기 화면을 새로고침하세요.
+                </figcaption>
+              </figure>
+            </div>
             <ul className="list-disc space-y-4 pl-5 marker:text-sage-500">
               <li><strong>단축키</strong>에 숫자 키를 저장하고 실행할 수 있도록 수정했습니다.
                 설정한 보조 키 조합이 정확히 일치할 때만 동작합니다.</li>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 
 type BrowserType = "Chrome" | "Arc" | "Edge" | "Brave" | "Opera" | "Whale" | "Vivaldi";
 
@@ -26,8 +26,8 @@ function detectBrowser(): BrowserType {
   return "Chrome";
 }
 
-export function useBrowser() {
-  const [browser] = useState<BrowserType>(detectBrowser);
+const subscribe = () => () => {};
 
-  return browser;
+export function useBrowser() {
+  return useSyncExternalStore(subscribe, detectBrowser, () => "Chrome");
 }

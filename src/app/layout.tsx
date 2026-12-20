@@ -1,5 +1,4 @@
-import Image from "next/image";
-import Link from "next/link";
+import Navigation from "@/components/Navigation";
 import type { Metadata } from "next";
 import "./globals.css";
 import StructuredData from "@/components/StructuredData";
@@ -80,18 +79,7 @@ export default function RootLayout({
         <StructuredData />
       </head>
       <body className="antialiased" ez-attribute="body">
-        <header className="mast">
-          <nav className="wrap" aria-label="주 메뉴">
-            <Link href="/" className="brand">
-              <Image src="/assets/storyhelper-logo.png" width={32} height={32} alt="" />
-              StoryHelper
-            </Link>
-            <Link href="/#features">기능</Link>
-            <Link href="/introduce">시작 가이드</Link>
-            <Link href="/patch-notes">업데이트</Link>
-            <Link href="/#faq">FAQ</Link>
-          </nav>
-        </header>
+        <Navigation />
         {children}
       </body>
     </html>

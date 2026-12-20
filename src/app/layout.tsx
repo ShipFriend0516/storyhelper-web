@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s | StoryHelper",
   },
   description:
-    "SEO 최적화부터 글자 수 카운팅까지, StoryHelper로 티스토리 블로그 생산성을 10배 향상시키세요. 200+ 활성 사용자, 5.0/5.0 평점의 무료 Chrome 확장프로그램",
+    "SEO 최적화부터 글자 수 카운팅까지, StoryHelper로 티스토리 블로그 생산성을 10배 향상시키세요. 사용자 250+, 5.0/5.0 평점의 무료 Chrome 확장프로그램",
   keywords: [
     "티스토리",
     "확장프로그램",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     siteName: "StoryHelper",
     title: "StoryHelper - 최고의 티스토리 생산성 확장프로그램",
     description:
-      "SEO 최적화부터 글자 수 카운팅까지, 티스토리 블로그 생산성을 10배 향상시키세요. 200+ 활성 사용자, 5.0/5.0 평점",
+      "SEO 최적화부터 글자 수 카운팅까지, 티스토리 블로그 생산성을 10배 향상시키세요. 사용자 250+, 5.0/5.0 평점",
     images: [
       {
         url: "/opengraph-image.png",

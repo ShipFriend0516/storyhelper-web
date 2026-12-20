@@ -1,14 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import { useExtensionVersion } from "@/hooks/useExtensionVersion";
 import { useBrowser } from "@/hooks/useBrowser";
 import { storeUrl } from "@/constants/store";
 
 export default function HeroSection() {
   const browser = useBrowser();
-  const [draft, setDraft] = useState(
-    "이른 아침, 안개가 걷히기 전에 길을 나섰다. 능선 너머로 햇살이 번지자 숲의 색이 조금씩 짙어졌다."
-  );
+  const { version, loading } = useExtensionVersion();
 
   return (
     <section className="intro">
@@ -25,20 +24,20 @@ export default function HeroSection() {
             <a href="#features">기능 살펴보기</a>
           </div>
         </div>
-        <div className="paper">
-          <div className="flex justify-between text-sm text-sage-600">
-            <span>글쓰기 체험</span>
-            <label htmlFor="sample">본문을 수정해 보세요</label>
+        <div className="identity">
+          <div className="emblem">
+            <Image src="/assets/storyhelper-128.png" width={128} height={128} alt="" preload />
           </div>
-          <p className="my-5 text-2xl font-bold tracking-tight">숲이 깨어나는 시간</p>
-          <div className="hills" aria-hidden="true"><i /><i /><i /></div>
-          <textarea id="sample" value={draft} onChange={event => setDraft(event.target.value)}
-            placeholder="여기에 글을 써 보세요" rows={3} />
-          <div className="counter">
-            <strong>StoryHelper</strong>
-            <span>공백 포함 <b>{Array.from(draft).length}자</b></span>
-            <span>공백 제외 <b>{Array.from(draft.replace(/\s/g, "")).length}자</b></span>
-          </div>
+          <p className="wordmark">StoryHelper</p>
+          <dl className="metrics">
+            <div><dt>사용자</dt><dd>250+</dd></div>
+            {(loading || version) && (
+              <div>
+                <dt>현재 버전</dt>
+                <dd aria-busy={loading}>{version ? `v${version}` : "…"}</dd>
+              </div>
+            )}
+          </dl>
         </div>
       </div>
     </section>

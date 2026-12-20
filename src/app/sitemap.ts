@@ -1,3 +1,4 @@
+import { version173 } from '@/constants/patchNotes';
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -5,6 +6,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const currentDate = new Date();
 
   return [
+    { url: baseUrl + '/patch-notes' },
+    { url: baseUrl + version173.blogUrl },
     {
       url: baseUrl,
       lastModified: currentDate,

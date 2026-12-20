@@ -19,14 +19,16 @@ export default function PatchNotesSection({ latest = false }: { latest?: boolean
       )}
       <div className="divide-y divide-sage-200 border-y border-sage-200">
         {notes.map(note => (
-          <a key={note.version} href={note.blogUrl} target="_blank" rel="noopener noreferrer"
+          <Link key={note.version} href={note.blogUrl}
+            target={note.blogUrl.startsWith("/") ? undefined : "_blank"}
+            rel="noopener noreferrer"
             className="group block py-6">
             <div className="flex gap-4 text-sm text-sage-600">
               <strong>v{note.version}</strong>
               <time>{note.date}</time>
             </div>
             <p className="mt-2 text-xl font-semibold underline-offset-4 group-hover:underline">{note.title}</p>
-          </a>
+          </Link>
         ))}
         {!notes.length && <p className="py-6">아직 패치노트가 없습니다.</p>}
       </div>

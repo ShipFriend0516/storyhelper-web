@@ -5,7 +5,15 @@ export interface PatchNote {
   blogUrl: string;
 }
 
+export const version173: PatchNote = {
+  version: "1.7.3",
+  date: "2026-12-20",
+  title: "미리보기부터 단축키까지, 1.7.0 이후 달라진 글쓰기",
+  blogUrl: "/insights/1-7-3",
+};
+
 export const patchNotes: PatchNote[] = [
+  version173,
   {
     version: "1.7.0",
     date: "2026-03-28",

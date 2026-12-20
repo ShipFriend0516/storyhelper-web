@@ -219,7 +219,9 @@ html { scroll-padding-top: 52px; }
   font-weight: 600;
 }
 
-.bg-forest-800 .install { background: var(--mint-100); color: var(--forest-800); }
+.install:hover { background: var(--forest-800); }
+.install-light { background: var(--mint-100); color: var(--forest-800); }
+.install-light:hover { background: white; color: var(--forest-900); }
 .paper {
   position: relative;
   min-width: 0;
@@ -291,7 +293,6 @@ html { scroll-padding-top: 52px; }
 }
 
 .actions a:last-child:hover { text-decoration: underline; text-underline-offset: 5px; }
-.install:hover { background: var(--forest-800); }
 button:not(:disabled), .install { cursor: pointer; transition: transform 160ms ease-out, opacity 160ms; }
 button:not(:disabled):active, .install:active { transform: scale(.97); opacity: .85; }
 

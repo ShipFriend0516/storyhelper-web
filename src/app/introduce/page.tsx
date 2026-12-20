@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import confetti from "canvas-confetti";
-import { ChevronLeft, ChevronRight, ExternalLink, BookOpen } from "lucide-react";
+import { useState, useEffect, useCallback } from "react";
+import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import Image from "next/image";
 
 const steps = [
@@ -56,89 +55,35 @@ export default function IntroducePage() {
   const [selectedVariant, setSelectedVariant] = useState(0);
   const [imgError, setImgError] = useState(false);
   const [imgLoading, setImgLoading] = useState(true);
-  const confettiFired = useRef(false);
-  const buttonRef = useRef<HTMLAnchorElement>(null);
-  const [spotlightVisible, setSpotlightVisible] = useState(false);
-  const [spotlightOpacity, setSpotlightOpacity] = useState(0);
-  const [spotlightPos, setSpotlightPos] = useState({ x: 0, y: 0 });
 
   const totalSteps = steps.length;
   const isLastStep = currentStep === totalSteps - 1;
   const isFirstStep = currentStep === 0;
   const step = steps[currentStep];
 
-  useEffect(() => {
+  const goToStep = useCallback((index: number) => {
+    if (index === currentStep) return;
+    setCurrentStep(index);
     setImgError(false);
     setImgLoading(true);
     setSelectedVariant(0);
-
-    if (isLastStep && !confettiFired.current) {
-      confettiFired.current = true;
-      confetti({
-        particleCount: 120,
-        spread: 80,
-        origin: { y: 0.6 },
-        colors: ["#6ba896", "#4a7c6f", "#a8c5bc", "#8fb8ae", "#2d6a5f"],
-      });
-
-      // 1) 화면 중앙에 스포트라이트 등장
-      setTimeout(() => {
-        setSpotlightPos({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
-        setSpotlightVisible(true);
-        setSpotlightOpacity(1);
-
-        // 2) 버튼 위치로 이동
-        setTimeout(() => {
-          if (buttonRef.current) {
-            const rect = buttonRef.current.getBoundingClientRect();
-            setSpotlightPos({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
-          }
-        }, 150);
-
-        // 3) 페이드아웃
-        setTimeout(() => setSpotlightOpacity(0), 2800);
-        setTimeout(() => setSpotlightVisible(false), 3400);
-      }, 900);
-    }
-  }, [currentStep, isLastStep]);
+  }, [currentStep]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight" && !isLastStep) setCurrentStep((s) => s + 1);
-      if (e.key === "ArrowLeft" && !isFirstStep) setCurrentStep((s) => s - 1);
+      if (e.key === "ArrowRight" && !isLastStep) goToStep(currentStep + 1);
+      if (e.key === "ArrowLeft" && !isFirstStep) goToStep(currentStep - 1);
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isLastStep, isFirstStep]);
+  }, [currentStep, goToStep, isLastStep, isFirstStep]);
 
   return (
     <main className="min-h-screen bg-linear-to-br from-sage-50 to-mint-50">
-      {/* Spotlight overlay */}
-      {spotlightVisible && (
-        <div
-          className="fixed inset-0 z-50 pointer-events-none"
-          style={{ opacity: spotlightOpacity, transition: "opacity 0.6s ease" }}
-        >
-          <div
-            style={{
-              position: "absolute",
-              width: "220px",
-              height: "220px",
-              borderRadius: "50%",
-              boxShadow: "0 0 0 9999px rgba(0, 0, 0, 0.72)",
-              left: `${spotlightPos.x - 110}px`,
-              top: `${spotlightPos.y - 110}px`,
-              transition:
-                "left 1.1s cubic-bezier(0.4, 0, 0.2, 1), top 1.1s cubic-bezier(0.4, 0, 0.2, 1)",
-            }}
-          />
-        </div>
-      )}
       {/* Top header */}
       <div className="border-b border-sage-100 bg-white/70 px-6 py-4 backdrop-blur-sm">
         <div className="mx-auto flex max-w-5xl items-center justify-between">
           <div className="flex items-center gap-2">
-            <BookOpen className="h-5 w-5 text-sage-600" />
             <span className="font-semibold text-gray-800">Storyhelper 시작 가이드</span>
           </div>
           <span className="text-sm text-gray-400">
@@ -159,9 +104,6 @@ export default function IntroducePage() {
       <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
         {/* Thank you banner */}
         <div className="mb-10 rounded-2xl bg-white px-6 py-5 shadow-sm flex items-center gap-4">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage-100 text-xl">
-            🎉
-          </div>
           <div>
             <p className="text-xl font-semibold text-gray-800">
               Storyhelper를 설치해 주셔서 감사합니다!
@@ -257,7 +199,7 @@ export default function IntroducePage() {
               {steps.map((_, i) => (
                 <button
                   key={i}
-                  onClick={() => setCurrentStep(i)}
+                  onClick={() => goToStep(i)}
                   aria-label={`${i + 1}번 슬라이드로 이동`}
                   className={`h-2 cursor-pointer rounded-full transition-all ${
                     i === currentStep ? "w-6 bg-sage-500" : "w-2 bg-gray-300 hover:bg-gray-400"
@@ -275,7 +217,7 @@ export default function IntroducePage() {
           {/* Buttons */}
           <div className="flex items-center gap-3">
             <button
-              onClick={() => setCurrentStep((s) => s - 1)}
+              onClick={() => goToStep(currentStep - 1)}
               disabled={isFirstStep}
               className="flex cursor-pointer items-center gap-2 rounded-lg border-2 border-gray-200 px-5 py-2.5 font-semibold text-gray-600 transition-all hover:border-gray-300 hover:bg-white disabled:cursor-not-allowed disabled:opacity-30"
             >
@@ -285,19 +227,18 @@ export default function IntroducePage() {
 
             {isLastStep ? (
               <a
-                ref={buttonRef}
                 href="https://www.tistory.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative z-51 flex cursor-pointer items-center gap-2 rounded-lg bg-linear-to-r from-sage-500 to-forest-600 px-5 py-2.5 font-semibold text-white transition-all hover:scale-105 hover:shadow-lg"
+                className="relative z-51 flex cursor-pointer items-center gap-2 rounded-lg bg-linear-to-r from-sage-500 to-forest-600 px-5 py-2.5 font-semibold text-white transition-all  hover:shadow-sm"
               >
                 티스토리 바로가기
                 <ExternalLink className="h-4 w-4" />
               </a>
             ) : (
               <button
-                onClick={() => setCurrentStep((s) => s + 1)}
-                className="flex cursor-pointer items-center gap-2 rounded-lg bg-linear-to-r from-sage-500 to-forest-600 px-5 py-2.5 font-semibold text-white transition-all hover:scale-105 hover:shadow-lg"
+                onClick={() => goToStep(currentStep + 1)}
+                className="flex cursor-pointer items-center gap-2 rounded-lg bg-linear-to-r from-sage-500 to-forest-600 px-5 py-2.5 font-semibold text-white transition-all  hover:shadow-sm"
               >
                 다음
                 <ChevronRight className="h-4 w-4" />

@@ -4,7 +4,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState } from "react";
-import { CheckCircle, Heart, MessageCircle, Lock } from "lucide-react";
 import Link from "next/link";
 
 // Reason keys are stored in Notion as categories — never rename existing keys
@@ -125,12 +124,7 @@ export default function FeedbackPage() {
     return (
       <main className="min-h-screen bg-gradient-to-br from-sage-50 to-mint-50 py-20">
         <div className="mx-auto max-w-2xl px-6">
-          <div className="rounded-2xl border-2 border-sage-200 bg-white p-12 text-center shadow-xl">
-            <div className="mb-6 flex justify-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-sage-100 to-mint-100">
-                <CheckCircle className="h-10 w-10 text-sage-600" />
-              </div>
-            </div>
+          <div className="rounded-2xl border-2 border-sage-200 bg-white p-12 text-center shadow-sm">
             <h1 className="mb-4 text-3xl font-bold text-gray-900">
               피드백 감사합니다!
             </h1>
@@ -140,7 +134,7 @@ export default function FeedbackPage() {
             </p>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-sage-500 to-forest-600 px-6 py-3 font-semibold text-white transition-all hover:scale-105 hover:shadow-lg"
+              className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-sage-500 to-forest-600 px-6 py-3 font-semibold text-white transition-colors hover:shadow-sm"
             >
               홈으로 돌아가기
             </Link>
@@ -154,11 +148,6 @@ export default function FeedbackPage() {
     <main className="min-h-screen bg-gradient-to-br from-sage-50 to-mint-50 py-20">
       <div className="mx-auto max-w-2xl px-6">
         <div className="mb-8 text-center">
-          <div className="mb-6 flex justify-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-sage-100 to-mint-100">
-              <MessageCircle className="h-8 w-8 text-sage-600" />
-            </div>
-          </div>
           <h1 className="mb-4 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
             피드백을 들려주세요
           </h1>
@@ -168,7 +157,6 @@ export default function FeedbackPage() {
           </p>
           <div className="mt-4 rounded-lg bg-sage-50 px-4 py-3 text-sm text-gray-600">
             <p className="flex items-start gap-2">
-              <Lock className="mt-0.5 h-4 w-4 flex-shrink-0 text-sage-600" />
               <span>
                 제출하신 정보는 서비스 개선 목적으로만 사용되며, 개인을 식별할
                 수 있는 정보는 수집하지 않습니다.
@@ -179,7 +167,7 @@ export default function FeedbackPage() {
 
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="rounded-2xl border-2 border-sage-200 bg-white p-8 shadow-xl"
+          className="rounded-2xl border-2 border-sage-200 bg-white p-8 shadow-sm"
         >
           <div className="mb-6">
             <label className="mb-4 block text-lg font-semibold text-gray-900">
@@ -236,7 +224,6 @@ export default function FeedbackPage() {
           {selectedOption && !selectedOption.placeholder && (
             <div className="mb-6 rounded-lg border border-sage-200 bg-gradient-to-br from-sage-50 to-mint-50 px-5 py-4">
               <p className="flex items-start gap-2 text-sm text-gray-700">
-                <Heart className="mt-0.5 h-4 w-4 flex-shrink-0 text-sage-600" />
                 <span>
                   그동안 StoryHelper와 함께해주셔서 감사합니다.
                   <br />
@@ -257,7 +244,7 @@ export default function FeedbackPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rounded-lg bg-gradient-to-r from-sage-500 to-forest-600 px-6 py-3 font-semibold text-white transition-all hover:scale-105 hover:shadow-lg disabled:opacity-50 disabled:hover:scale-100"
+              className="rounded-lg bg-gradient-to-r from-sage-500 to-forest-600 px-6 py-3 font-semibold text-white transition-colors hover:shadow-sm disabled:opacity-50 disabled:hover:scale-100"
             >
               {isSubmitting ? "전송 중..." : "피드백 제출"}
             </button>

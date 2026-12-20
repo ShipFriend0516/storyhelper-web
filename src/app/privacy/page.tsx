@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { Shield, Globe } from "lucide-react";
 import { useState } from "react";
 
 type Language = "ko" | "en";
@@ -14,11 +13,6 @@ export default function PrivacyPolicyPage() {
       <div className="mx-auto max-w-4xl px-6">
         {/* Header */}
         <div className="mb-12 text-center">
-          <div className="mb-6 flex justify-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-sage-100 to-mint-100">
-              <Shield className="h-8 w-8 text-sage-600" />
-            </div>
-          </div>
           <h1 className="mb-4 text-4xl font-bold tracking-tight text-gray-900">
             Privacy Policy
             <span className="block text-3xl mt-2">개인정보처리방침</span>
@@ -30,7 +24,6 @@ export default function PrivacyPolicyPage() {
 
           {/* Language Selector */}
           <div className="flex items-center justify-center gap-3 mt-6">
-            <Globe className="h-5 w-5 text-sage-600" />
             <div className="inline-flex rounded-lg border-2 border-sage-200 bg-white p-1 shadow-md">
               <button
                 onClick={() => setLanguage("ko")}
@@ -57,7 +50,7 @@ export default function PrivacyPolicyPage() {
         </div>
 
         {/* Content */}
-        <div className="rounded-2xl border-2 border-sage-200 bg-white p-8 md:p-12 shadow-xl">
+        <div className="rounded-2xl border-2 border-sage-200 bg-white p-8 md:p-12 shadow-sm">
           <div className="prose prose-gray max-w-none">
             {/* English Version */}
             {language === "en" && (
@@ -68,7 +61,7 @@ export default function PrivacyPolicyPage() {
 
               <h3 className="text-xl font-semibold text-gray-900 mt-8 mb-4">Introduction</h3>
               <p className="text-gray-700 leading-relaxed mb-4">
-                StoryHelper ("we", "our", or "the extension") is committed to protecting your privacy.
+                StoryHelper (&quot;we&quot;, &quot;our&quot;, or &quot;the extension&quot;) is committed to protecting your privacy.
                 This Privacy Policy explains how we handle information when you use our Chrome extension
                 for Tistory blog writing enhancement.
               </p>
@@ -96,7 +89,7 @@ export default function PrivacyPolicyPage() {
 
               <h3 className="text-xl font-semibold text-gray-900 mt-8 mb-4">Data Storage and Security</h3>
               <p className="text-gray-700 leading-relaxed mb-4">
-                <strong>Local Storage Only</strong>: All data is stored exclusively in your browser's local storage
+                <strong>Local Storage Only</strong>: All data is stored exclusively in your browser&apos;s local storage
                 (chrome.storage.local) on your device.
               </p>
               <p className="text-gray-700 leading-relaxed mb-2">
@@ -110,14 +103,14 @@ export default function PrivacyPolicyPage() {
                 <li>Use analytics or tracking tools</li>
               </ul>
               <p className="text-gray-700 leading-relaxed mt-4">
-                <strong>Data Security</strong>: Your data remains on your device and is protected by your browser's security measures.
+                <strong>Data Security</strong>: Your data remains on your device and is protected by your browser&apos;s security measures.
               </p>
 
               <h3 className="text-xl font-semibold text-gray-900 mt-8 mb-4">Data Retention and Deletion</h3>
               <ul className="list-disc list-inside space-y-2 text-gray-700 ml-4">
                 <li>Data is stored only while you use the extension</li>
                 <li>All extension data is automatically deleted when you uninstall StoryHelper</li>
-                <li>You can clear extension data at any time through Chrome's extension settings</li>
+                <li>You can clear extension data at any time through Chrome&apos;s extension settings</li>
               </ul>
 
               <h3 className="text-xl font-semibold text-gray-900 mt-8 mb-4">Permissions Explanation</h3>
@@ -150,7 +143,7 @@ export default function PrivacyPolicyPage() {
                 The extension has no access to other websites or your general browsing activity.
               </p>
 
-              <h3 className="text-xl font-semibold text-gray-900 mt-8 mb-4">Children's Privacy</h3>
+              <h3 className="text-xl font-semibold text-gray-900 mt-8 mb-4">Children&apos;s Privacy</h3>
               <p className="text-gray-700 leading-relaxed">
                 StoryHelper does not knowingly collect any information from children under the age of 13.
                 The extension is designed for general blog writing purposes.
@@ -159,7 +152,7 @@ export default function PrivacyPolicyPage() {
               <h3 className="text-xl font-semibold text-gray-900 mt-8 mb-4">Changes to This Privacy Policy</h3>
               <p className="text-gray-700 leading-relaxed">
                 We may update this Privacy Policy from time to time. Any changes will be posted in this document
-                with an updated "Last Updated" date.
+                with an updated &quot;Last Updated&quot; date.
               </p>
 
               <h3 className="text-xl font-semibold text-gray-900 mt-8 mb-4">Contact Us</h3>
@@ -182,7 +175,7 @@ export default function PrivacyPolicyPage() {
 
               <h3 className="text-xl font-semibold text-gray-900 mt-8 mb-4">소개</h3>
               <p className="text-gray-700 leading-relaxed mb-4">
-                StoryHelper(이하 "확장프로그램")는 사용자의 개인정보 보호를 최우선으로 생각합니다.
+                StoryHelper(이하 &quot;확장프로그램&quot;)는 사용자의 개인정보 보호를 최우선으로 생각합니다.
                 본 개인정보처리방침은 티스토리 블로그 글쓰기 향상을 위한 Chrome 확장프로그램 사용 시 정보 처리 방식을 설명합니다.
               </p>
 
@@ -271,7 +264,7 @@ export default function PrivacyPolicyPage() {
               <h3 className="text-xl font-semibold text-gray-900 mt-8 mb-4">개인정보처리방침 변경</h3>
               <p className="text-gray-700 leading-relaxed">
                 본 개인정보처리방침은 필요 시 업데이트될 수 있습니다.
-                변경 사항은 본 문서에 "최종 업데이트" 날짜와 함께 게시됩니다.
+                변경 사항은 본 문서에 &quot;최종 업데이트&quot; 날짜와 함께 게시됩니다.
               </p>
 
               <h3 className="text-xl font-semibold text-gray-900 mt-8 mb-4">문의하기</h3>
@@ -482,7 +475,7 @@ export default function PrivacyPolicyPage() {
         <div className="mt-8 text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-sage-500 to-forest-600 px-6 py-3 font-semibold text-white transition-all hover:scale-105 hover:shadow-lg"
+            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-sage-500 to-forest-600 px-6 py-3 font-semibold text-white transition-colors hover:shadow-sm"
           >
             홈으로 돌아가기
           </Link>

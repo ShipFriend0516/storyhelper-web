@@ -1,58 +1,34 @@
-"use client";
-
-import { ExternalLink } from "lucide-react";
+import Link from "next/link";
 import { patchNotes } from "@/constants/patchNotes";
 
-export default function PatchNotesSection() {
+export default function PatchNotesSection({ latest = false }: { latest?: boolean }) {
+  const notes = latest ? patchNotes.slice(0, 1) : patchNotes;
+  if (latest && !notes.length) return null;
+
   return (
-    <section className="bg-gray-50 py-20 md:py-24">
-      <div className="mx-auto max-w-4xl px-6 lg:px-8">
-        <div className="mb-16 text-center">
-          <h2 className="mb-4 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-            패치노트
-          </h2>
-          <p className="text-lg text-gray-600">
-            StoryHelper의 업데이트 내역을 확인하세요
-          </p>
+    <section className="wrap block-grid">
+      {latest ? (
+        <div>
+          <h2>최신 업데이트</h2>
+          <Link href="/patch-notes" className="inline-block py-4 text-forest-600 underline underline-offset-4">
+            전체 업데이트 보기
+          </Link>
         </div>
-
-        <div className="space-y-6">
-          {patchNotes.map((note, index) => (
-            <a
-              key={index}
-              href={note.blogUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block overflow-hidden rounded-lg border-2 border-gray-200 bg-white transition-all hover:border-sage-300 hover:shadow-sm"
-            >
-              <div className="p-6">
-                <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center rounded-full bg-gradient-to-r from-sage-100 to-mint-100 px-3 py-1 text-sm font-semibold text-sage-800">
-                      v{note.version}
-                    </span>
-                    <div className="flex items-center gap-2 text-sm text-gray-500">
-                      <span>{note.date}</span>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 text-sage-600">
-                    <span className="text-sm font-medium">자세히 보기</span>
-                    <ExternalLink className="h-4 w-4" />
-                  </div>
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900">
-                  {note.title}
-                </h3>
-              </div>
-            </a>
-          ))}
-        </div>
-
-        {patchNotes.length === 0 && (
-          <div className="rounded-lg border-2 border-dashed border-gray-300 bg-white p-12 text-center">
-            <p className="text-gray-500">아직 패치노트가 없습니다.</p>
-          </div>
-        )}
+      ) : (
+        <h1 className="text-4xl font-bold tracking-tight">업데이트</h1>
+      )}
+      <div className="divide-y divide-sage-200 border-y border-sage-200">
+        {notes.map(note => (
+          <a key={note.version} href={note.blogUrl} target="_blank" rel="noopener noreferrer"
+            className="group block py-6">
+            <div className="flex gap-4 text-sm text-sage-600">
+              <strong>v{note.version}</strong>
+              <time>{note.date}</time>
+            </div>
+            <p className="mt-2 text-xl font-semibold underline-offset-4 group-hover:underline">{note.title}</p>
+          </a>
+        ))}
+        {!notes.length && <p className="py-6">아직 패치노트가 없습니다.</p>}
       </div>
     </section>
   );

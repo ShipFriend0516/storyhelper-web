@@ -29,8 +29,3 @@ export const patchNotes: PatchNote[] = [
 
   // 추가 패치노트를 여기에 작성하세요
 ];
-
-// 최신 패치노트를 가져오는 헬퍼 함수
-export const getLatestPatchNote = (): PatchNote | null => {
-  return patchNotes.length > 0 ? patchNotes[0] : null;
-};

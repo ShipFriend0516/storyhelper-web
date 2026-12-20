@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import Image from "next/image";
 
 const steps = [
@@ -80,39 +79,12 @@ export default function IntroducePage() {
 
   return (
     <main className="min-h-screen bg-linear-to-br from-sage-50 to-mint-50">
-      {/* Top header */}
-      <div className="border-b border-sage-100 bg-white/70 px-6 py-4 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-5xl items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-gray-800">Storyhelper 시작 가이드</span>
-          </div>
-          <span className="text-sm text-gray-400">
-            {currentStep + 1} / {totalSteps}
-          </span>
+      <div className="wrap max-w-5xl py-7 sm:py-14">
+        <div className="mb-6 flex items-center justify-between sm:mb-10">
+          <h1 className="text-xl font-bold tracking-tight text-forest-900">시작 가이드</h1>
+          <span className="text-sm text-sage-600 tabular-nums">{currentStep + 1} / {totalSteps}</span>
         </div>
-      </div>
-
-      {/* Progress bar */}
-      <div className="h-1 bg-gray-100">
-        <div
-          className="h-full bg-linear-to-r from-sage-500 to-forest-600 transition-all duration-300"
-          style={{ width: `${((currentStep + 1) / totalSteps) * 100}%` }}
-        />
-      </div>
-
-      {/* Main content */}
-      <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
-        {/* Thank you banner */}
-        <div className="mb-10 rounded-2xl bg-white px-6 py-5 shadow-sm flex items-center gap-4">
-          <div>
-            <p className="text-xl font-semibold text-gray-800">
-              Storyhelper를 설치해 주셔서 감사합니다!
-            </p>
-            <p className="mt-0.5 text-sm text-gray-500">아래 가이드를 따라 바로 시작해 보세요.</p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:items-center md:gap-16">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:items-center md:gap-16">
           {/* Image */}
           <div className="flex flex-col gap-0">
             {"variants" in step && step.variants && (
@@ -120,16 +92,16 @@ export default function IntroducePage() {
                 {step.variants.map((v, i) => (
                   <button
                     key={i}
+                    aria-pressed={selectedVariant === i}
                     onClick={() => {
+                      if (selectedVariant === i && !imgError) return;
                       setSelectedVariant(i);
                       setImgError(false);
                       setImgLoading(true);
                     }}
                     className={`flex-1 cursor-pointer py-2 text-sm font-semibold transition-colors ${
                       i === selectedVariant
-                        ? i === 0
-                          ? "bg-sage-500 text-white"
-                          : "bg-red-400 text-white"
+                        ? "bg-forest-700 text-white"
                         : "bg-white text-gray-400 hover:text-gray-600"
                     }`}
                   >
@@ -139,7 +111,7 @@ export default function IntroducePage() {
               </div>
             )}
             <div
-              className={`relative flex h-80 items-center justify-center overflow-hidden bg-white p-6 shadow-sm ${"variants" in step && step.variants ? "rounded-b-2xl border border-gray-200" : "rounded-2xl"}`}
+              className={`relative flex h-52 sm:h-80 items-center justify-center overflow-hidden bg-white p-6 shadow-sm ${"variants" in step && step.variants ? "rounded-b-2xl border border-gray-200" : "rounded-2xl"}`}
             >
               {/* Skeleton */}
               {imgLoading && !imgError && (
@@ -155,6 +127,7 @@ export default function IntroducePage() {
                 </div>
               ) : (
                 <Image
+                  key={currentStep + "-" + selectedVariant}
                   src={
                     "variants" in step && step.variants
                       ? step.variants[selectedVariant].imageSrc
@@ -174,12 +147,8 @@ export default function IntroducePage() {
             </div>
           </div>
 
-          {/* Text content */}
-          <div>
-            <div className="mb-4 inline-flex items-center rounded-full bg-sage-100 px-3 py-1 text-sm font-semibold text-sage-700">
-              Step {String(currentStep + 1).padStart(2, "0")}
-            </div>
-            <h2 className="mb-4 text-4xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+          <div aria-live="polite">
+            <h2 className="mb-3 text-2xl font-bold tracking-tight text-forest-900 sm:text-4xl">
               {step.title}
             </h2>
             <p className="mb-6 text-lg leading-relaxed text-gray-600">{step.description}</p>
@@ -191,69 +160,27 @@ export default function IntroducePage() {
           </div>
         </div>
 
-        {/* Navigation */}
-        <div className="mt-12 flex items-center justify-between border-t border-sage-100 pt-8">
-          {/* Dot indicators + keyboard hint */}
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-2">
-              {steps.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => goToStep(i)}
-                  aria-label={`${i + 1}번 슬라이드로 이동`}
-                  className={`h-2 cursor-pointer rounded-full transition-all ${
-                    i === currentStep ? "w-6 bg-sage-500" : "w-2 bg-gray-300 hover:bg-gray-400"
-                  }`}
-                />
-              ))}
-            </div>
-            <p className="text-xs text-gray-400">
-              <kbd className="rounded border border-gray-200 bg-gray-50 px-1 py-0.5 font-mono text-xs">←</kbd>
-              {" "}<kbd className="rounded border border-gray-200 bg-gray-50 px-1 py-0.5 font-mono text-xs">→</kbd>
-              {" "}키보드로도 넘길 수 있어요
-            </p>
-          </div>
-
-          {/* Buttons */}
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => goToStep(currentStep - 1)}
-              disabled={isFirstStep}
-              className="flex cursor-pointer items-center gap-2 rounded-lg border-2 border-gray-200 px-5 py-2.5 font-semibold text-gray-600 transition-all hover:border-gray-300 hover:bg-white disabled:cursor-not-allowed disabled:opacity-30"
-            >
-              <ChevronLeft className="h-4 w-4" />
-              이전
-            </button>
-
-            {isLastStep ? (
-              <a
-                href="https://www.tistory.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative z-51 flex cursor-pointer items-center gap-2 rounded-lg bg-linear-to-r from-sage-500 to-forest-600 px-5 py-2.5 font-semibold text-white transition-all  hover:shadow-sm"
-              >
-                티스토리 바로가기
-                <ExternalLink className="h-4 w-4" />
-              </a>
-            ) : (
-              <button
-                onClick={() => goToStep(currentStep + 1)}
-                className="flex cursor-pointer items-center gap-2 rounded-lg bg-linear-to-r from-sage-500 to-forest-600 px-5 py-2.5 font-semibold text-white transition-all  hover:shadow-sm"
-              >
-                다음
-                <ChevronRight className="h-4 w-4" />
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-sage-200 pt-4">
+          <div className="flex w-full justify-center sm:w-auto">
+            {steps.map((item, i) => (
+              <button key={item.title} onClick={() => goToStep(i)}
+                aria-label={item.title} aria-current={i === currentStep ? "step" : undefined}
+                className="size-11 rounded-full text-sage-600 aria-current:bg-sage-100 aria-current:font-bold">
+                {i + 1}
               </button>
+            ))}
+          </div>
+          <div className="flex w-full items-center justify-between gap-4 whitespace-nowrap sm:w-auto">
+            <button onClick={() => goToStep(currentStep - 1)} disabled={isFirstStep}
+              className="px-5 py-3 text-forest-700 disabled:opacity-40">이전</button>
+            {isLastStep ? (
+              <a href="https://www.tistory.com" target="_blank" rel="noopener noreferrer"
+                className="install">티스토리 열기</a>
+            ) : (
+              <button onClick={() => goToStep(currentStep + 1)} className="install">다음</button>
             )}
           </div>
         </div>
-
-        {/* Final CTA */}
-        {isLastStep && (
-          <div className="mt-8 text-center">
-            <p className="text-xl font-semibold text-gray-800">그럼 이제 글을 작성하러 가볼까요?</p>
-            <p className="mt-2 text-sm text-gray-500">궁금한 점이 있으면 언제든지 문의주세요.</p>
-          </div>
-        )}
       </div>
     </main>
   );

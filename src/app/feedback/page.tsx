@@ -167,7 +167,7 @@ export default function FeedbackPage() {
 
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="rounded-2xl border-2 border-sage-200 bg-white p-8 shadow-sm"
+          className="rounded-2xl border border-sage-200 bg-white p-5 sm:p-8"
         >
           <div className="mb-6">
             <label className="mb-4 block text-lg font-semibold text-gray-900">
@@ -177,13 +177,13 @@ export default function FeedbackPage() {
               {reasonOptions.map((option) => (
                 <label
                   key={option.value}
-                  className="flex cursor-pointer items-center rounded-lg border-2 border-gray-200 p-4 transition-all hover:border-sage-300 hover:bg-sage-50"
+                  className="flex cursor-pointer items-center rounded-lg border border-gray-200 p-4 has-checked:border-forest-600 has-checked:bg-mint-100 transition-colors hover:border-sage-300 hover:bg-sage-50"
                 >
                   <input
                     type="radio"
                     value={option.value}
                     {...register("reason")}
-                    className="h-5 w-5 border-gray-300 text-sage-600 focus:ring-2 focus:ring-sage-500"
+                    className="size-5 shrink-0 accent-forest-600 border-gray-300 text-sage-600 focus:ring-2 focus:ring-sage-500"
                   />
                   <span className="ml-3 text-gray-700">{option.label}</span>
                 </label>
